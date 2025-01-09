@@ -108,9 +108,21 @@ def handle_remove(shortcut_name):
         input("Press Enter to continue...")
         sys.exit(1)
 
+def handle_show_users():
+    """Prints the user profiles dictionary."""
+    config = load_config()
+    user_profiles = config.get("user_profiles", {})
+    if not user_profiles:
+        print("No user profiles configured.")
+    else:
+        print("User profiles:")
+        for key, value in user_profiles.items():
+            print(f"  {key}: {value}")
+    
+
 def main():
-    if len(sys.argv) < 3:
-        print("Usage: script.py [url|folder|clip|union|alias|remove|קישור|תיקיה|שכפול|הסר] args...")
+    if len(sys.argv) < 2:
+        print("Usage: script.py [url|folder|clip|union|alias|remove|show-users|קישור|תיקיה|שכפול|הסר] args...")
         sys.exit(1)
 
     operation = sys.argv[1]
@@ -172,11 +184,16 @@ def main():
             sys.exit(1)
         handle_remove(args[1])
 
+    elif operation == "show-users":
+        handle_show_users()
+        should_hang=True
+
     else:
-        print("Invalid operation. Use one of: url, folder, clip, union, alias, remove, קישור, תיקיה, שכפול, הסר.")
+        print("Invalid operation. Use one of: url, folder, clip, union, alias, remove, show-users, קישור, תיקיה, שכפול, הסר.")
         input("") if should_hang else None
         sys.exit(1)
 
+    print("")
     input("hanging...") if should_hang else None
 
 if __name__ == "__main__":
