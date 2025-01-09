@@ -44,9 +44,12 @@ def create_or_update_shortcut(file_path, command, append_override):
             f.write("chcp 65001 >nul\n")  # Ensure UTF-8 encoding in batch file
             f.write(f"{command}\n")
 
-def handle_url(shortcut_name, url, append_override, should_open):
+def handle_url(shortcut_name, url, append_override, should_open, user_profile=None):
     file_path = get_file_path(shortcut_name)
-    command = f"start chrome \"{url}\""
+    if user_profile:
+        command = f'start chrome --profile-directory="{user_profile}" "{url}"'
+    else:
+        command = f'start chrome "{url}"'
     create_or_update_shortcut(file_path, command, append_override)
 
     if should_open:
@@ -54,7 +57,7 @@ def handle_url(shortcut_name, url, append_override, should_open):
 
 def handle_folder(shortcut_name, folder_path, append_override, should_open):
     file_path = get_file_path(shortcut_name)
-    command = f"start explorer \"{folder_path}\""
+    command = f'start explorer "{folder_path}"'
     create_or_update_shortcut(file_path, command, append_override)
 
     if should_open:
@@ -62,7 +65,7 @@ def handle_folder(shortcut_name, folder_path, append_override, should_open):
 
 def handle_clip(shortcut_name, data):
     file_path = get_file_path(shortcut_name)
-    command = f"node {os.path.join(os.path.dirname(file_path), 'clipboarder', 'index.js')} {data}"
+    command = f'node {os.path.join(os.path.dirname(file_path), "clipboarder", "index.js")} {data}'
     with open(file_path, "w", encoding="utf-8") as f:
         f.write(command)
 
@@ -71,7 +74,7 @@ def handle_union(new_command_name, commands):
     with open(file_path, "w", encoding="utf-8") as f:
         f.write("chcp 65001 >nul\n")  # Ensure UTF-8 encoding in batch file
         for command in commands:
-            f.write(f"start {command}\n")
+            f.write(f'start {command}\n')
 
 def handle_alias(new_name, existing_name):
     existing_file = get_file_path(existing_name)
@@ -115,12 +118,17 @@ def main():
     elif "--override" in args or "--דרוס" in args:
         append_override = "override"
 
+    user_profile = None
+    for arg in args:
+        if arg.startswith("--user="):
+            user_profile = arg.split("=", 1)[1].strip('"')
+
     if operation in ["url", "קישור"]:
         if len(args) < 3:
-            print("Usage: script.py url [shortcut_name] [url]")
+            print("Usage: script.py url [shortcut_name] [url] [--user=<profile_name>]")
             input("") if should_hang else None
             sys.exit(1)
-        handle_url(args[1], args[2], append_override, should_open)
+        handle_url(args[1], args[2], append_override, should_open, user_profile)
 
     elif operation in ["folder", "תיקיה"]:
         if len(args) < 3:
