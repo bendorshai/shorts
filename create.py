@@ -1,16 +1,30 @@
 import os
 import sys
+import json
 import subprocess
+
+def load_config():
+    """Load the configuration from config.json."""
+    config_path = os.path.join(os.path.dirname(__file__), "config.json")
+    if not os.path.exists(config_path):
+        raise FileNotFoundError(f"Config file '{config_path}' not found.")
+    with open(config_path, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+def get_file_path(shortcut_name):
+    """Get the file path for the shortcut."""
+    config = load_config()
+    path = config.get("path", "c:\\shorts")
+    return os.path.join(path, f"{shortcut_name}.bat")
 
 def create_or_update_shortcut(file_path, command, append_override):
     """Create or update a shortcut file with UTF-8 encoding."""
-    
     if not os.path.exists(file_path):
         with open(file_path, "w", encoding="utf-8") as f:
             f.write("chcp 65001 >nul\n")  # Ensure UTF-8 encoding in batch file
             f.write(f"{command}\n")
-            
-    # not exists
+            exit(0)
+
     if not append_override:
         print(f"The file '{file_path}' already exists. Append or Override? (a/o):")
         user_choice = input().strip().lower()
@@ -21,7 +35,7 @@ def create_or_update_shortcut(file_path, command, append_override):
         else:
             print("Invalid choice. Exiting.")
             sys.exit(1)
-    
+
     if append_override == "append":
         with open(file_path, "a", encoding="utf-8") as f:
             f.write(f"{command}\n")
@@ -29,11 +43,9 @@ def create_or_update_shortcut(file_path, command, append_override):
         with open(file_path, "w", encoding="utf-8") as f:
             f.write("chcp 65001 >nul\n")  # Ensure UTF-8 encoding in batch file
             f.write(f"{command}\n")
-        
-     
 
 def handle_url(shortcut_name, url, append_override, should_open):
-    file_path = f"C:/shorts/{shortcut_name}.bat"
+    file_path = get_file_path(shortcut_name)
     command = f"start chrome \"{url}\""
     create_or_update_shortcut(file_path, command, append_override)
 
@@ -41,7 +53,7 @@ def handle_url(shortcut_name, url, append_override, should_open):
         subprocess.run(["cmd", "/c", file_path], shell=True)
 
 def handle_folder(shortcut_name, folder_path, append_override, should_open):
-    file_path = f"C:/shorts/{shortcut_name}.bat"
+    file_path = get_file_path(shortcut_name)
     command = f"start explorer \"{folder_path}\""
     create_or_update_shortcut(file_path, command, append_override)
 
@@ -49,21 +61,21 @@ def handle_folder(shortcut_name, folder_path, append_override, should_open):
         subprocess.run(["cmd", "/c", file_path], shell=True)
 
 def handle_clip(shortcut_name, data):
-    file_path = f"C:/shorts/{shortcut_name}.bat"
-    command = f"node C:/shorts/clipboarder/index.js {data}"
+    file_path = get_file_path(shortcut_name)
+    command = f"node {os.path.join(os.path.dirname(file_path), 'clipboarder', 'index.js')} {data}"
     with open(file_path, "w", encoding="utf-8") as f:
         f.write(command)
 
 def handle_union(new_command_name, commands):
-    file_path = f"C:/shorts/{new_command_name}.bat"
+    file_path = get_file_path(new_command_name)
     with open(file_path, "w", encoding="utf-8") as f:
         f.write("chcp 65001 >nul\n")  # Ensure UTF-8 encoding in batch file
         for command in commands:
             f.write(f"start {command}\n")
 
 def handle_alias(new_name, existing_name):
-    existing_file = f"C:/shorts/{existing_name}.bat"
-    new_file = f"C:/shorts/{new_name}.bat"
+    existing_file = get_file_path(existing_name)
+    new_file = get_file_path(new_name)
 
     if not os.path.exists(existing_file):
         print(f"Error: The shortcut '{existing_name}' does not exist.")
@@ -77,7 +89,7 @@ def handle_alias(new_name, existing_name):
         target.write(content)
 
 def handle_remove(shortcut_name):
-    file_path = f"C:/shorts/{shortcut_name}.bat"
+    file_path = get_file_path(shortcut_name)
     if os.path.exists(file_path):
         os.remove(file_path)
         print(f"Shortcut '{shortcut_name}' has been removed.")
@@ -102,25 +114,6 @@ def main():
         append_override = "append"
     elif "--override" in args or "--דרוס" in args:
         append_override = "override"
-     
-    # ??
-    commands = [{
-        "triggers": ["url", "קישור"],
-        "args_limit": 3,
-        "function": handle_url
-    }, {
-        "triggers": ["folder", "תיקיה"],
-        "args_limit": 3,
-        "function": handle_folder
-    }, {
-        "triggers": ["url", "קישור"],
-        "args_limit": 3,
-        "function": handle_url
-    }, {
-        "triggers": ["url", "קישור"],
-        "args_limit": 3,
-        "function": handle_url
-    }]
 
     if operation in ["url", "קישור"]:
         if len(args) < 3:
@@ -157,7 +150,7 @@ def main():
             sys.exit(1)
         handle_alias(args[1], args[2])
 
-    elif operation in ["remove", "הסר"]:
+    elif operation in ["delete", "מחיקה"]:
         if len(args) < 2:
             print("Usage: script.py remove [shortcut_name]")
             input("") if should_hang else None
@@ -168,7 +161,7 @@ def main():
         print("Invalid operation. Use one of: url, folder, clip, union, alias, remove, קישור, תיקיה, שכפול, הסר.")
         input("") if should_hang else None
         sys.exit(1)
-        
+
     input("hanging...") if should_hang else None
 
 if __name__ == "__main__":
