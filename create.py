@@ -17,6 +17,12 @@ def get_file_path(shortcut_name):
     path = config.get("path", "c:\\shorts")
     return os.path.join(path, f"{shortcut_name}.bat")
 
+def resolve_user_profile(user_profile):
+    """Resolve the user profile name to the actual profile directory from config."""
+    config = load_config()
+    user_profiles = config.get("user_profiles", {})
+    return user_profiles.get(user_profile, user_profile)
+
 def create_or_update_shortcut(file_path, command, append_override):
     """Create or update a shortcut file with UTF-8 encoding."""
     if not os.path.exists(file_path):
@@ -47,7 +53,8 @@ def create_or_update_shortcut(file_path, command, append_override):
 def handle_url(shortcut_name, url, append_override, should_open, user_profile=None):
     file_path = get_file_path(shortcut_name)
     if user_profile:
-        command = f'start chrome --profile-directory="{user_profile}" "{url}"'
+        resolved_profile = resolve_user_profile(user_profile)
+        command = f'start chrome --profile-directory="{resolved_profile}" "{url}"'
     else:
         command = f'start chrome "{url}"'
     create_or_update_shortcut(file_path, command, append_override)
