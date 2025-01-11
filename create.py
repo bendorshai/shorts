@@ -35,7 +35,7 @@ def create_or_update_shortcut(file_path, command, append_override):
         with open(file_path, "w", encoding="utf-8") as f:
             f.write("chcp 65001 >nul\n")  # Ensure UTF-8 encoding in batch file
             f.write(f"{command}\n")
-            exit(0)
+        return
 
     if not append_override:
         print(f"The file '{file_path}' already exists. Append or Override? (a/o):")
@@ -56,13 +56,26 @@ def create_or_update_shortcut(file_path, command, append_override):
             f.write("chcp 65001 >nul\n")  # Ensure UTF-8 encoding in batch file
             f.write(f"{command}\n")
 
-def handle_url(shortcut_name, url, append_override, should_open, user_profile=None):
+def handle_url(shortcut_name, url, append_override, should_open, user_profile=None, no_user=False):
+    config = load_config()
+    default_user = config.get("default_user")
+
+    # Check for default user if no explicit user or --no-user is provided
+    if not user_profile and not no_user and default_user:
+        resolved_default_user = resolve_user_profile(default_user)
+        if resolved_default_user == default_user:
+            print(f"Warning: Default user '{default_user}' not found in user_profiles. Ignoring default.")
+        else:
+            user_profile = default_user
+
     file_path = get_file_path(shortcut_name)
+
     if user_profile:
         resolved_profile = resolve_user_profile(user_profile)
         command = f'start chrome --profile-directory="{resolved_profile}" "{url}"'
     else:
         command = f'start chrome "{url}"'
+
     create_or_update_shortcut(file_path, command, append_override)
 
     if should_open:
@@ -115,15 +128,23 @@ def handle_remove(shortcut_name):
         sys.exit(1)
 
 def handle_show_users():
-    """Prints the user profiles dictionary."""
+    """Prints the user profiles dictionary, highlighting the default user."""
     config = load_config()
     user_profiles = config.get("user_profiles", {})
+    default_user = config.get("default_user")
+
     if not user_profiles:
         print("No user profiles configured.")
     else:
+        if default_user and default_user in user_profiles:
+            print(f"Default User:\n  {default_user}: {user_profiles[default_user]}")
+        elif default_user:
+            print(f"Warning: Default user '{default_user}' not found in user_profiles.")
+
         print("User profiles:")
         for key, value in user_profiles.items():
-            print(f"  {key}: {value}")
+            if key != default_user:
+                print(f"  {key}: {value}")
 
 def handle_set_user(name, value):
     """Sets or updates a user profile in the config."""
@@ -134,67 +155,75 @@ def handle_set_user(name, value):
     save_config(config)
     print(f"User profile '{name}' set to '{value}'.")
 
+def handle_set_default_user(user_name):
+    """Sets the default user profile in the config."""
+    config = load_config()
+    user_profiles = config.get("user_profiles", {})
+
+    if user_name not in user_profiles:
+        print(f"Warning: '{user_name}' is not a configured user profile. It will still be set as default.")
+
+    config["default_user"] = user_name
+    save_config(config)
+    print(f"Default user set to '{user_name}'.")
+
 def main():
     if len(sys.argv) < 2:
-        print("Usage: script.py [url|folder|clip|union|alias|remove|show-users|set-user|קישור|תיקיה|שכפול|הסר] args...")
+        print("Usage: script.py [url|folder|clip|union|alias|remove|show-users|set-user|set-default-user] args...")
         sys.exit(1)
 
     operation = sys.argv[1]
     args = sys.argv[1:]
 
-    should_open = "--open" in args or "--פתח" in args
-    should_hang = "--hang" in args or "--חכה" in args
+    should_open = "--open" in args
+    should_hang = "--hang" in args
     append_override = ""
 
-    if "--append" in args or "--הוסף" in args:
+    if "--append" in args:
         append_override = "append"
-    elif "--override" in args or "--דרוס" in args:
+    elif "--override" in args:
         append_override = "override"
 
     user_profile = None
+    no_user = "--no-user" in args
+
     for arg in args:
         if arg.startswith("--user="):
             user_profile = arg.split("=", 1)[1].strip('"')
 
-    if operation in ["url", "קישור"]:
+    if operation in ["url"]:
         if len(args) < 3:
-            print("Usage: script.py url [shortcut_name] [url] [--user=<profile_name>]")
-            input("") if should_hang else None
+            print("Usage: script.py url [shortcut_name] [url] [--user=<profile_name>] [--no-user]")
             sys.exit(1)
-        handle_url(args[1], args[2], append_override, should_open, user_profile)
+        handle_url(args[1], args[2], append_override, should_open, user_profile, no_user)
 
-    elif operation in ["folder", "תיקיה"]:
+    elif operation in ["folder"]:
         if len(args) < 3:
             print("Usage: script.py folder [shortcut_name] [folder_path]")
-            input("") if should_hang else None
             sys.exit(1)
         handle_folder(args[1], args[2], append_override, should_open)
 
-    elif operation in ["clip", "קליפ"]:
+    elif operation in ["clip"]:
         if len(args) < 3:
             print("Usage: script.py clip [shortcut_name] [data]")
-            input("") if should_hang else None
             sys.exit(1)
         handle_clip(args[1], args[2])
 
-    elif operation in ["union", "איחוד"]:
+    elif operation in ["union"]:
         if len(args) < 3:
             print("Usage: script.py union [new_command_name] [commands...]")
-            input("") if should_hang else None
             sys.exit(1)
         handle_union(args[1], args[2:])
 
-    elif operation in ["alias", "שכפול"]:
+    elif operation in ["alias"]:
         if len(args) < 3:
             print("Usage: script.py alias [new_name] [existing_name]")
-            input("") if should_hang else None
             sys.exit(1)
         handle_alias(args[1], args[2])
 
-    elif operation in ["delete", "מחיקה"]:
+    elif operation in ["remove"]:
         if len(args) < 2:
             print("Usage: script.py remove [shortcut_name]")
-            input("") if should_hang else None
             sys.exit(1)
         handle_remove(args[1])
 
@@ -207,11 +236,15 @@ def main():
             print("Usage: script.py set-user [name] [value]")
             sys.exit(1)
         handle_set_user(args[1], args[2])
-        should_hand = True
+
+    elif operation == "set-default-user":
+        if len(args) < 2:
+            print("Usage: script.py set-default-user [user_name]")
+            sys.exit(1)
+        handle_set_default_user(args[1])
 
     else:
-        print("Invalid operation. Use one of: url, folder, clip, union, alias, remove, show-users, set-user, קישור, תיקיה, שכפול, הסר.")
-        input("") if should_hang else None
+        print("Invalid operation. Use one of: url, folder, clip, union, alias, remove, show-users, set-user, set-default-user.")
         sys.exit(1)
 
     print("")
