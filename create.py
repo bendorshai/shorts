@@ -56,7 +56,7 @@ def create_or_update_shortcut(file_path, command, append_override):
             f.write("chcp 65001 >nul\n")  # Ensure UTF-8 encoding in batch file
             f.write(f"{command}\n")
 
-def handle_url(shortcut_name, url, append_override, should_open, user_profile=None, no_user=False):
+def handle_url(shortcut_name, url, append_override, should_open, user_profile=None, no_user=False, new_window=False):
     config = load_config()
     default_user = config.get("default_user")
 
@@ -70,11 +70,13 @@ def handle_url(shortcut_name, url, append_override, should_open, user_profile=No
 
     file_path = get_file_path(shortcut_name)
 
+    new_window_flag = "--new-window" if new_window else ""
+
     if user_profile:
         resolved_profile = resolve_user_profile(user_profile)
-        command = f'start chrome --profile-directory="{resolved_profile}" "{url}"'
+        command = f'start chrome {new_window_flag} --profile-directory="{resolved_profile}" "{url}"'
     else:
-        command = f'start chrome "{url}"'
+        command = f'start chrome {new_window_flag} "{url}"'
 
     create_or_update_shortcut(file_path, command, append_override)
 
@@ -117,11 +119,11 @@ def handle_alias(new_name, existing_name):
     with open(new_file, "w", encoding="utf-8") as target:
         target.write(content)
 
-def handle_remove(shortcut_name):
+def handle_delete(shortcut_name):
     file_path = get_file_path(shortcut_name)
     if os.path.exists(file_path):
         os.remove(file_path)
-        print(f"Shortcut '{shortcut_name}' has been removed.")
+        print(f"Shortcut '{shortcut_name}' has been deleted.")
     else:
         print(f"Error: The shortcut '{shortcut_name}' does not exist.")
         input("Press Enter to continue...")
@@ -169,82 +171,83 @@ def handle_set_default_user(user_name):
 
 def main():
     if len(sys.argv) < 2:
-        print("Usage: script.py [url|folder|clip|union|alias|remove|show-users|set-user|set-default-user] args...")
+        print("Usage: script.py [url|folder|clip|union|alias|delete|show-users|set-user|set-default-user] args...")
         sys.exit(1)
 
     operation = sys.argv[1]
     args = sys.argv[1:]
 
-    should_open = "--open" in args
-    should_hang = "--hang" in args
+    should_open = "--open" in args or "--פתח" in args
+    should_hang = "--hang" in args or "--חכה" in args
     append_override = ""
 
-    if "--append" in args:
+    if "--append" in args or "--הוסף" in args:
         append_override = "append"
-    elif "--override" in args:
+    elif "--override" in args or "--דרוס" in args:
         append_override = "override"
 
     user_profile = None
-    no_user = "--no-user" in args
+    no_user = "--no-user" in args or "--בלי-יוזר" in args
+    new_window = "--new" in args or "--חדש" in args
 
     for arg in args:
-        if arg.startswith("--user="):
+        if arg.startswith("--user=") or arg.startswith("--יוזר="):
             user_profile = arg.split("=", 1)[1].strip('"')
 
-    if operation in ["url"]:
+    if operation in ["url", "קישור", "לינק"]:
         if len(args) < 3:
-            print("Usage: script.py url [shortcut_name] [url] [--user=<profile_name>] [--no-user]")
+            print("Usage: script.py url [shortcut_name] [url] [--user=<profile_name>] [--no-user] [--new]")
             sys.exit(1)
-        handle_url(args[1], args[2], append_override, should_open, user_profile, no_user)
+        handle_url(args[1], args[2], append_override, should_open, user_profile, no_user, new_window)
 
-    elif operation in ["folder"]:
+    elif operation in ["folder", "תיקייה"]:
         if len(args) < 3:
             print("Usage: script.py folder [shortcut_name] [folder_path]")
             sys.exit(1)
         handle_folder(args[1], args[2], append_override, should_open)
 
-    elif operation in ["clip"]:
+    elif operation in ["clip", "קליפ"]:
         if len(args) < 3:
             print("Usage: script.py clip [shortcut_name] [data]")
             sys.exit(1)
         handle_clip(args[1], args[2])
 
-    elif operation in ["union"]:
+    elif operation in ["union", "איחוד"]:
         if len(args) < 3:
             print("Usage: script.py union [new_command_name] [commands...]")
             sys.exit(1)
         handle_union(args[1], args[2:])
 
-    elif operation in ["alias"]:
+    elif operation in ["alias", "שכפול"]:
         if len(args) < 3:
             print("Usage: script.py alias [new_name] [existing_name]")
             sys.exit(1)
         handle_alias(args[1], args[2])
 
-    elif operation in ["remove"]:
+    elif operation in ["delete", "מחק", "מחיקה"]:
         if len(args) < 2:
-            print("Usage: script.py remove [shortcut_name]")
+            print("Usage: script.py delete [shortcut_name]")
             sys.exit(1)
-        handle_remove(args[1])
+        handle_delete(args[1])
 
-    elif operation == "show-users":
+    elif operation in ["show-users", "הצג-יוזרים"]:
         handle_show_users()
         should_hang = True
 
-    elif operation == "set-user":
+    elif operation in ["set-user", "הגדר-יוזר"]:
         if len(args) < 3:
             print("Usage: script.py set-user [name] [value]")
             sys.exit(1)
         handle_set_user(args[1], args[2])
 
-    elif operation == "set-default-user":
+    elif operation in ["set-default-user", "הגדר-יוזר-דיפולטי"]:
         if len(args) < 2:
             print("Usage: script.py set-default-user [user_name]")
             sys.exit(1)
         handle_set_default_user(args[1])
 
     else:
-        print("Invalid operation. Use one of: url, folder, clip, union, alias, remove, show-users, set-user, set-default-user.")
+        print("Invalid operation. Use one of: url, folder, clip, union, alias, delete, show-users, set-user, set-default-user.")
         sys.exit(1)
 
     print("")
