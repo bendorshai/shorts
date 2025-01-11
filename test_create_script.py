@@ -28,7 +28,7 @@ class CreateScriptTestCase(unittest.TestCase):
     def setUp(self):
         """Clean up before each test."""
         for filename in os.listdir(self.SHORTCUTS_DIR):
-            if filename.startswith("test_"):
+            if filename.startswith("testcase_"):
                 os.remove(os.path.join(self.SHORTCUTS_DIR, filename))
 
     def run_create_command(self, args):
@@ -48,7 +48,7 @@ class CreateScriptTestCase(unittest.TestCase):
 
     def test_url_append_override(self):
         """Test creating a URL shortcut with --append and --override."""
-        shortcut_name = "test_append_override"
+        shortcut_name = "testcase_append_override"
         url1 = "https://example1.com"
         url2 = "https://example2.com"
 
@@ -72,7 +72,7 @@ class CreateScriptTestCase(unittest.TestCase):
 
     def test_url_no_user(self):
         """Test creating a URL shortcut with --no-user argument."""
-        shortcut_name = "test_no_user_argument"
+        shortcut_name = "testcase_no_user_argument"
         url = "https://no-user-example.com"
 
         # Run the create command without user profile
@@ -87,7 +87,7 @@ class CreateScriptTestCase(unittest.TestCase):
 
     def test_url_default_user(self):
         """Test using the default user for URL creation."""
-        shortcut_name = "test_default_user"
+        shortcut_name = "testcase_default_user"
         url = "https://default-user-example.com"
 
         # Set up default user in config
@@ -106,7 +106,7 @@ class CreateScriptTestCase(unittest.TestCase):
 
     def test_url_explicit_user(self):
         """Test specifying a user explicitly overrides the default user."""
-        shortcut_name = "test_explicit_user"
+        shortcut_name = "testcase_explicit_user"
         url = "https://explicit-user-example.com"
 
         # Set up default user and explicit user
@@ -127,7 +127,7 @@ class CreateScriptTestCase(unittest.TestCase):
 
     def test_folder_creation(self):
         """Test creating a folder shortcut."""
-        shortcut_name = "test_folder_shortcut"
+        shortcut_name = "testcase_folder_shortcut"
         folder_path = "C:\\Users\\Public"
 
         # Run the create command
@@ -143,7 +143,7 @@ class CreateScriptTestCase(unittest.TestCase):
 
     def test_clip_command(self):
         """Test creating a clipboard shortcut."""
-        shortcut_name = "test_clip_command"
+        shortcut_name = "testcase_clip_command"
         clipboard_text = "Hello, Clipboard!"
 
         # Run the create command
@@ -160,7 +160,7 @@ class CreateScriptTestCase(unittest.TestCase):
 
     def test_union_command(self):
         """Test creating a union of commands."""
-        shortcut_name = "test_union_command"
+        shortcut_name = "testcase_union_command"
         commands = ["echo Hello", "echo World"]
 
         # Run the create command
@@ -177,8 +177,8 @@ class CreateScriptTestCase(unittest.TestCase):
 
     def test_alias_command(self):
         """Test creating an alias of an existing shortcut."""
-        original_shortcut = "test_original_alias"
-        alias_shortcut = "test_alias_command"
+        original_shortcut = "testcase_original_alias"
+        alias_shortcut = "testcase_alias_command"
 
         # Create the original shortcut
         self.run_create_command(["url", original_shortcut, "https://example.com"])
@@ -210,7 +210,7 @@ class CreateScriptTestCase(unittest.TestCase):
     def tearDown(self):
         """Clean up test shortcuts after each test."""
         for filename in os.listdir(self.SHORTCUTS_DIR):
-            if filename.startswith("test_"):
+            if filename.startswith("testcase_"):
                 os.remove(os.path.join(self.SHORTCUTS_DIR, filename))
 
 if __name__ == "__main__":
