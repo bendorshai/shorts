@@ -11,6 +11,12 @@ def load_config():
     with open(config_path, "r", encoding="utf-8") as f:
         return json.load(f)
 
+def save_config(config):
+    """Save the configuration to config.json."""
+    config_path = os.path.join(os.path.dirname(__file__), "config.json")
+    with open(config_path, "w", encoding="utf-8") as f:
+        json.dump(config, f, indent=4)
+
 def get_file_path(shortcut_name):
     """Get the file path for the shortcut."""
     config = load_config()
@@ -118,11 +124,19 @@ def handle_show_users():
         print("User profiles:")
         for key, value in user_profiles.items():
             print(f"  {key}: {value}")
-    
+
+def handle_set_user(name, value):
+    """Sets or updates a user profile in the config."""
+    config = load_config()
+    if "user_profiles" not in config:
+        config["user_profiles"] = {}
+    config["user_profiles"][name] = value
+    save_config(config)
+    print(f"User profile '{name}' set to '{value}'.")
 
 def main():
     if len(sys.argv) < 2:
-        print("Usage: script.py [url|folder|clip|union|alias|remove|show-users|קישור|תיקיה|שכפול|הסר] args...")
+        print("Usage: script.py [url|folder|clip|union|alias|remove|show-users|set-user|קישור|תיקיה|שכפול|הסר] args...")
         sys.exit(1)
 
     operation = sys.argv[1]
@@ -186,10 +200,17 @@ def main():
 
     elif operation == "show-users":
         handle_show_users()
-        should_hang=True
+        should_hang = True
+
+    elif operation == "set-user":
+        if len(args) < 3:
+            print("Usage: script.py set-user [name] [value]")
+            sys.exit(1)
+        handle_set_user(args[1], args[2])
+        should_hand = True
 
     else:
-        print("Invalid operation. Use one of: url, folder, clip, union, alias, remove, show-users, קישור, תיקיה, שכפול, הסר.")
+        print("Invalid operation. Use one of: url, folder, clip, union, alias, remove, show-users, set-user, קישור, תיקיה, שכפול, הסר.")
         input("") if should_hang else None
         sys.exit(1)
 
