@@ -1,0 +1,8 @@
+0. support remove
+
+1. each bat will log when it was the last time it was used. this is mainly to track forgotten commands that we may want to remove.
+
+2. allow union --open 
+
+3. support new window: 
+start chrome --new-window "https://inbox.google.com/u/%SHAI_USER_INDEX%/"

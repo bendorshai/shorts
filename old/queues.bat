@@ -1,0 +1,1 @@
+start chrome "https://radark-queue.ke-la.com:15671/#/"

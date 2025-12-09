@@ -1,0 +1,1 @@
+start chrome "https://console.aws.amazon.com/cloudwatch/home?region=us-east-1"

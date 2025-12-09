@@ -1,0 +1,1 @@
+start chrome "https://logs.ke-la.private/_plugin/kibana/app/kibana#/discover?_g=()&_a=(columns:!(type,module,crawler,message,stacktrace),index:b67b5c40-0fe7-11e8-81df-0dffe3e938f5,interval:auto,query:(language:lucene,query:''),sort:!('@timestamp',desc))"

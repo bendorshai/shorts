@@ -1,0 +1,7 @@
+start chrome ""https://drive.google.com/drive/u/%SHAI_USER_INDEX%/folders/1cF5w2sglYMZg4mY4VVP1AN8mzHPUa4LB"" 
+start msedge "https://app.kesher.biz/#/contacts"
+start chrome "https://docs.google.com/spreadsheets/d/1bJaYMUrKiJOhBo7qGgSVWDxj5CKCjFf-x5xvPEiMtVk/edit#gid" 
+start chrome "https://docs.google.com/spreadsheets/d/1frnQJhZ5PcYRSp8kOx4W2RxPsKdBYLuC/edit#gid" 
+start chrome "https://docs.google.com/document/d/1G31GmT-7L0KTxz7EQy13xIRTxbDrMI4wVFkgsNVEuG4/edit" 
+start chrome ""https://usharonzs-team.monday.com/boards/1409009751/pulses/1409009794"" 
+start chrome "https://drive.google.com/drive/folders/1Sue8a71CX5KKtDUdF8c3ADn3HfzHhpwC" 

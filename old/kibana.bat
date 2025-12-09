@@ -1,0 +1,1 @@
+start chrome "https://vpc-kela-logs-pds5yjruzzkzywio5seb2htmjm.us-east-1.es.amazonaws.com/_plugin/kibana/app/kibana#/discover" "http://elasticsearch-subs.ke-la.private/app/kibana" "https://vpc-kela-logs-pds5yjruzzkzywio5seb2htmjm.us-east-1.es.amazonaws.com/_plugin/kibana/app/kibana#/discover"

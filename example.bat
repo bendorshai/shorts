@@ -1,0 +1,1 @@
+start chrome "https://darkbeast-local.ke-la.com:4200/#/raw?id=f54010215667130c3a0c3e5f76075bda8528f6fe3ab6179839b3340feb31d5f5&entityType=text&searchTerm=id:f54010215667130c3a0c3e5f76075bda8528f6fe3ab6179839b3340feb31d5f5&index=ransom_data&newTab=true"

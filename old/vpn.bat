@@ -1,0 +1,1 @@
+start openvpn.lnk --connect Kela.ovpn

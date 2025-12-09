@@ -1,0 +1,1 @@
+start chrome "https://trello.com/b/cSmlYmkf/%D7%9E%D7%A7%D7%95%D7%A8%D7%95%D7%AA"

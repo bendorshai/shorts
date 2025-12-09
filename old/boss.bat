@@ -1,0 +1,1 @@
+start chrome --new-window "https://inbox.google.com/u/%SHAI_USER_INDEX%/" "https://keladev.slack.com" "https://calendar.google.com/calendar/b/1/render?hl=iw#main_7" "https://calendar.google.com/calendar/render?hl=iw#main_7"

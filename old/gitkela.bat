@@ -1,0 +1,1 @@
+start chrome "https://git.ke-la.private"

@@ -1,0 +1,3 @@
+git push origin --delete dark-xxxx
+git branch -D dark-xxxx
+

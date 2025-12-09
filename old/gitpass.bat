@@ -1,0 +1,1 @@
+echo 2z3414d16g8u820Y72sDgQ|clip

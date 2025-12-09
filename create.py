@@ -93,7 +93,7 @@ def handle_folder(shortcut_name, folder_path, append_override, should_open):
 
 def handle_clip(shortcut_name, data):
     file_path = get_file_path(shortcut_name)
-    command = f'node {os.path.join(os.path.dirname(file_path), "clipboarder", "index.js")} {data}'
+    command = f'python {os.path.join(os.path.dirname(file_path), "clipboarder", "main.py")} {data}'
     with open(file_path, "w", encoding="utf-8") as f:
         f.write(command)
 

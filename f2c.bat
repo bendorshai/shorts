@@ -1,0 +1,3 @@
+start chrome --new-window "https://drive.google.com/drive/u/%SHAI_USER_INDEX%/folders/1XK3a4vthTyJwVoPFQN_vT81Y7288-DD9" "https://docs.google.com/document/d/1HTCfBpS6LjpVON6RAIog_oMTrZX9C1AIra-jC0mXtjI/edit" "https://docs.google.com/document/d/1e5NoURFZBIklhhEw1AVrVU_wUx3loGAJ/edit?rtpof=true" "https://docs.google.com/document/d/1LBNzIpj3xuCwKF65SsZ2tUun6kn4ZlWl3K6zfZ_hHHE/edit"
+start chrome "https://trello.com/b/TVpgx0QQ/%D7%A9%D7%99-%D7%99%D7%A6%D7%99%D7%A8%D7%94-%D7%9E%D7%94%D7%99%D7%A2%D7%A8-%D7%90%D7%9C-%D7%94%D7%A2%D7%99%D7%A8?search_id" 
+start chrome "https://trello.com/b/TVpgx0QQ/%D7%A9%D7%99-%D7%99%D7%A6%D7%99%D7%A8%D7%94-%D7%9E%D7%94%D7%99%D7%A2%D7%A8-%D7%90%D7%9C-%D7%94%D7%A2%D7%99%D7%A8" 

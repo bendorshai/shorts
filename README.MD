@@ -1,0 +1,3 @@
+
+chrome://version/
+Profile path

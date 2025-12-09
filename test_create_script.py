@@ -34,6 +34,8 @@ class CreateScriptTestCase(unittest.TestCase):
     def run_create_command(self, args):
         """Runs the create.py command and returns the result."""
         result = subprocess.run(["python", "create.py"] + args, capture_output=True, text=True)
+        if result.returncode != 0:
+            print(f"Test failed when running command: {args}\nError: {result.stderr}")
         return result
 
     def get_bat_content(self, shortcut_name):
@@ -53,16 +55,19 @@ class CreateScriptTestCase(unittest.TestCase):
         url2 = "https://example2.com"
 
         # Create initial shortcut
-        self.run_create_command(["url", shortcut_name, url1])
+        result = self.run_create_command(["url", shortcut_name, url1])
+        self.assertEqual(result.returncode, 0, f"Command failed: {result.stderr}")
 
         # Append another URL
-        self.run_create_command(["url", shortcut_name, url2, "--append"])
+        result = self.run_create_command(["url", shortcut_name, url2, "--append"])
+        self.assertEqual(result.returncode, 0, f"Command failed: {result.stderr}")
         content = self.get_bat_content(shortcut_name)
         self.assertIn(url1, content)
         self.assertIn(url2, content)
 
         # Override with a single URL
-        self.run_create_command(["url", shortcut_name, url1, "--override"])
+        result = self.run_create_command(["url", shortcut_name, url1, "--override"])
+        self.assertEqual(result.returncode, 0, f"Command failed: {result.stderr}")
         content = self.get_bat_content(shortcut_name)
         self.assertIn(url1, content)
         self.assertNotIn(url2, content)
@@ -76,7 +81,8 @@ class CreateScriptTestCase(unittest.TestCase):
         url = "https://no-user-example.com"
 
         # Run the create command without user profile
-        self.run_create_command(["url", shortcut_name, url, "--no-user"])
+        result = self.run_create_command(["url", shortcut_name, url, "--no-user"])
+        self.assertEqual(result.returncode, 0, f"Command failed: {result.stderr}")
         content = self.get_bat_content(shortcut_name)
 
         self.assertNotIn("--profile-directory", content)
@@ -91,11 +97,13 @@ class CreateScriptTestCase(unittest.TestCase):
         url = "https://default-user-example.com"
 
         # Set up default user in config
-        self.run_create_command(["set-user", "test_default", "Profile Default"])
+        result = self.run_create_command(["set-user", "test_default", "Profile Default"])
+        self.assertEqual(result.returncode, 0, f"Command failed: {result.stderr}")
         self.run_create_command(["set-default-user", "test_default"])
 
         # Run the create command without specifying a user
-        self.run_create_command(["url", shortcut_name, url])
+        result = self.run_create_command(["url", shortcut_name, url])
+        self.assertEqual(result.returncode, 0, f"Command failed: {result.stderr}")
         content = self.get_bat_content(shortcut_name)
 
         self.assertIn("--profile-directory=\"Profile Default\"", content)
@@ -112,10 +120,12 @@ class CreateScriptTestCase(unittest.TestCase):
         # Set up default user and explicit user
         self.run_create_command(["set-user", "test_default", "Profile Default"])
         self.run_create_command(["set-user", "test_explicit", "Profile Explicit"])
-        self.run_create_command(["set-default-user", "test_default"])
+        result = self.run_create_command(["set-default-user", "test_default"])
+        self.assertEqual(result.returncode, 0, f"Command failed: {result.stderr}")
 
         # Run the create command with an explicit user
-        self.run_create_command(["url", shortcut_name, url, "--user=test_explicit"])
+        result = self.run_create_command(["url", shortcut_name, url, "--user=test_explicit"])
+        self.assertEqual(result.returncode, 0, f"Command failed: {result.stderr}")
         content = self.get_bat_content(shortcut_name)
 
         self.assertIn("--profile-directory=\"Profile Explicit\"", content)
@@ -131,7 +141,8 @@ class CreateScriptTestCase(unittest.TestCase):
         folder_path = "C:\\Users\\Public"
 
         # Run the create command
-        self.run_create_command(["folder", shortcut_name, folder_path])
+        result = self.run_create_command(["folder", shortcut_name, folder_path])
+        self.assertEqual(result.returncode, 0, f"Command failed: {result.stderr}")
 
         # Read the .bat content
         content = self.get_bat_content(shortcut_name)
@@ -147,7 +158,8 @@ class CreateScriptTestCase(unittest.TestCase):
         clipboard_text = "Hello, Clipboard!"
 
         # Run the create command
-        self.run_create_command(["clip", shortcut_name, clipboard_text])
+        result = self.run_create_command(["clip", shortcut_name, clipboard_text])
+        self.assertEqual(result.returncode, 0, f"Command failed: {result.stderr}")
 
         # Read the .bat content
         content = self.get_bat_content(shortcut_name)
@@ -164,7 +176,8 @@ class CreateScriptTestCase(unittest.TestCase):
         commands = ["echo Hello", "echo World"]
 
         # Run the create command
-        self.run_create_command(["union", shortcut_name] + commands)
+        result = self.run_create_command(["union", shortcut_name] + commands)
+        self.assertEqual(result.returncode, 0, f"Command failed: {result.stderr}")
 
         # Read the .bat content
         content = self.get_bat_content(shortcut_name)
@@ -181,10 +194,12 @@ class CreateScriptTestCase(unittest.TestCase):
         alias_shortcut = "testcase_alias_command"
 
         # Create the original shortcut
-        self.run_create_command(["url", original_shortcut, "https://example.com"])
+        result = self.run_create_command(["url", original_shortcut, "https://example.com"])
+        self.assertEqual(result.returncode, 0, f"Command failed: {result.stderr}")
 
         # Create alias
-        self.run_create_command(["alias", alias_shortcut, original_shortcut])
+        result = self.run_create_command(["alias", alias_shortcut, original_shortcut])
+        self.assertEqual(result.returncode, 0, f"Command failed: {result.stderr}")
 
         # Read the .bat content for alias
         content = self.get_bat_content(alias_shortcut)
@@ -197,8 +212,10 @@ class CreateScriptTestCase(unittest.TestCase):
 
     def test_set_default_user(self):
         """Test setting the default user profile."""
-        self.run_create_command(["set-user", "test_user", "Profile 1"])
-        self.run_create_command(["set-default-user", "test_user"])
+        result = self.run_create_command(["set-user", "test_user", "Profile 1"])
+        self.assertEqual(result.returncode, 0, f"Command failed: {result.stderr}")
+        result = self.run_create_command(["set-default-user", "test_user"])
+        self.assertEqual(result.returncode, 0, f"Command failed: {result.stderr}")
 
         # Verify config.json default user was set
         config_path = os.path.join(os.path.dirname(__file__), "config.json")

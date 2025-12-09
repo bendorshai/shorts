@@ -1,0 +1,1 @@
+node c:\shorts\whatsapper\index.js %1

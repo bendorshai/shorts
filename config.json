@@ -1,0 +1,12 @@
+{
+    "path": "c:\\shorts",
+    "default_user": "shai",
+    "user_profiles": {
+        "selbm": "Profile 2",
+        "shai": "Default",
+        "test_user": "Profile 1",
+        "test_default": "Profile Default",
+        "test_explicit": "Profile Explicit",
+        "shelly": "Profile 4"
+    }
+}

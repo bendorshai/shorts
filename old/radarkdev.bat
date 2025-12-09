@@ -1,0 +1,1 @@
+"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe" "https://radarkdev.ke-la.com/login?path="

@@ -1,0 +1,1 @@
+start chrome "https://console.aws.amazon.com/elasticache/home?region=us-east-1"

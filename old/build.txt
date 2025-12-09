@@ -1,0 +1,5 @@
+https://stackoverflow.com/questions/5669765/build-visual-studio-project-through-the-command-line
+
+
+ devenv myproject.sln /Build "Release|x86"
+devenv 

@@ -1,0 +1,1 @@
+start chrome "https://console.aws.amazon.com/rds/home?region=us-east-1#dbinstances:"
