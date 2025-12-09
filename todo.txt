@@ -1,4 +1,6 @@
-0. support remove
+0. escape urls with % to %%
+
+[V] 0. support remove URL V
 
 1. each bat will log when it was the last time it was used. this is mainly to track forgotten commands that we may want to remove.
 
@@ -6,3 +8,11 @@
 
 3. support new window: 
 start chrome --new-window "https://inbox.google.com/u/%SHAI_USER_INDEX%/"
+
+
+4. refactor the whole concept:
+1- commands will be stored in some json.
+2- the parsing of the command will be done run time
+3- pros: 
+ - portable, on new divice no need to update all commands to the proper chrome-user-profile
+ - behaviour control, if we want to log which comman has not ran for a long time it will be easy

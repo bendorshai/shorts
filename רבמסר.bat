@@ -1,1 +1,0 @@
-start chrome --profile-directory="Profile 2" https://cp.responder.co.il/login/controlpanel.php

@@ -1,5 +1,0 @@
-start chrome "https://www.reshot.com/" 
-start chrome "https://pixabay.com/" 
-start chrome "https://www.pexels.com/" 
-start chrome "https://unsplash.com/" 
-start chrome "https://www.pinterest.com/" 

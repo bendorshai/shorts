@@ -1,5 +1,0 @@
-start chrome "https://docs.google.com/spreadsheets/d/1plDo7gUBZyX2jKkKR7I_7xdl_j-_zSn2EnfHKfy0XKo/edit#gid" 
-start chrome "https://docs.google.com/spreadsheets/d/1As4Kd8L5JFRse_Dfi-If5SB0ReHqTglk_JQ7brnlRi8/edit#gid" 
-start chrome "https://drive.google.com/drive/folders/1ohB4NPKefDEdnY-8PIfP6Mb3LiBoHygX" 
-start chrome "https://docs.google.com/document/d/1ZaxoTHwwWaaGkZiZCOZzzYWEG-kBJqGg8eaa1_y7Sdw/edit#heading" 
-start chrome "https://docs.google.com/spreadsheets/d/18Q88bG5n7tw0VRFyET1g1BnjDrb9AP0E0wErZB3TTc8/edit#gid" 

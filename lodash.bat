@@ -1,1 +1,0 @@
-node c:\shorts\lodash\index.js

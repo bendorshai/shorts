@@ -1,1 +1,0 @@
-node c:\shorts\clipboarder\index.js exp+39ba2cb38418168279ed598136bf5eca@expenses.morning.co

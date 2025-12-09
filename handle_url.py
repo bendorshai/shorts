@@ -15,13 +15,16 @@ def handle_url(shortcut_name, url, append_override, should_open, user_profile=No
 
     file_path = get_file_path(shortcut_name)
 
+    # Escape % characters for .bat files (%% is needed for literal %)
+    escaped_url = url.replace('%', '%%')
+
     new_window_flag = "--new-window" if new_window else ""
 
     if user_profile:
         resolved_profile = resolve_user_profile(user_profile)
-        command = f'start chrome {new_window_flag} --profile-directory="{resolved_profile}" "{url}"'
+        command = f'start chrome {new_window_flag} --profile-directory="{resolved_profile}" "{escaped_url}"'
     else:
-        command = f'start chrome {new_window_flag} "{url}"'
+        command = f'start chrome {new_window_flag} "{escaped_url}"'
 
     create_or_update_shortcut(file_path, command, append_override)
 

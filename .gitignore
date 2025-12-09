@@ -1,0 +1,12 @@
+# Ignore the old folder
+old/
+
+# Ignore all content of etc-commands and custom-commands (but keep folders)
+etc-commands/*
+etc-commands/**
+custom-commands/*
+custom-commands/**
+
+# Ignore todo.txt
+todo.txt
+

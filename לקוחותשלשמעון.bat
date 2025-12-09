@@ -1,1 +1,0 @@
-start msedge "https://app.kesher.biz/#/contacts"

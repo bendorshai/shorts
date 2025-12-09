@@ -1,1 +1,0 @@
-start chrome "https://shaibendor.net/wp-admin/index.php" "https://shaibendor.net/" 

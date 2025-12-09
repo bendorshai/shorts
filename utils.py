@@ -19,7 +19,8 @@ def get_file_path(shortcut_name):
     """Get the file path for the shortcut."""
     config = load_config()
     path = config.get("path", "c:\\shorts")
-    return os.path.join(path, f"{shortcut_name}.bat")
+    dest = config.get("dest", "commands")
+    return os.path.join(path, dest, f"{shortcut_name}.bat")
 
 def resolve_user_profile(user_profile):
     """Resolve the user profile name to the actual profile directory from config."""
